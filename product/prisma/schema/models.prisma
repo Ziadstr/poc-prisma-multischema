@@ -1,0 +1,33 @@
+// Product-owned models. Migrations run from HERE.
+// Only fuel_logistics tables are created by this project.
+
+model Driver {
+  id            Int      @id @default(autoincrement())
+  idpUserId     String
+  idpUser       IdpUser  @relation(fields: [idpUserId], references: [id])
+  licenseNumber String
+  vehiclePlate  String?
+  isActive      Boolean  @default(true)
+  tenantId      String
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  orders Order[]
+
+  @@unique([idpUserId])
+  @@schema("fuel_logistics")
+}
+
+model Order {
+  id        Int      @id @default(autoincrement())
+  orderNo   String   @unique
+  driverId  Int
+  driver    Driver   @relation(fields: [driverId], references: [id])
+  status    String   @default("PENDING")
+  amount    Float
+  tenantId  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@schema("fuel_logistics")
+}

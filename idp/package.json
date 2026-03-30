@@ -1,0 +1,23 @@
+{
+  "name": "poc-idp",
+  "private": true,
+  "scripts": {
+    "prisma:migrate": "prisma migrate dev --name init",
+    "prisma:generate": "prisma generate",
+    "seed": "tsx src/seed.ts",
+    "start": "tsx src/seed.ts",
+    "generate:shared": "tsx scripts/generate-shared-views.ts"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "^7.6.0",
+    "@prisma/client": "^7.4.0",
+    "dotenv": "^17.3.1"
+  },
+  "prisma": {
+    "schema": "prisma/schema"
+  },
+  "devDependencies": {
+    "prisma": "^7.4.0",
+    "tsx": "^4.19.0"
+  }
+}

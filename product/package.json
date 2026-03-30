@@ -1,0 +1,22 @@
+{
+  "name": "poc-product",
+  "private": true,
+  "scripts": {
+    "prisma:migrate": "prisma migrate dev --name init",
+    "prisma:generate": "prisma generate",
+    "seed": "tsx src/seed.ts",
+    "test": "tsx src/test-queries.ts"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "^7.6.0",
+    "@prisma/client": "^7.4.0",
+    "dotenv": "^17.3.1"
+  },
+  "prisma": {
+    "schema": "prisma/schema"
+  },
+  "devDependencies": {
+    "prisma": "^7.4.0",
+    "tsx": "^4.19.0"
+  }
+}

@@ -1,0 +1,57 @@
+// IDP owns these tables. Migrations run from HERE only.
+
+enum UserType {
+  SUPER_ADMIN
+  TENANT_ADMIN
+  TENANT_STAFF
+  CUSTOMER
+  DRIVER
+
+  @@schema("idp")
+}
+
+model User {
+  id           String     @id @default(uuid(7))
+  email        String?
+  firstName    String?
+  lastName     String?
+  mobileNumber String?
+  password     String     // hashed - NEVER exposed to products
+  pin          String?    // hashed - NEVER exposed to products
+  userTypes    UserType[]
+  isActive     Boolean    @default(true)
+  tenantId     String?
+  tenant       Tenant?    @relation(fields: [tenantId], references: [id])
+  avatarUrl    String?
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  @@unique([email, tenantId])
+  @@schema("idp")
+}
+
+model Tenant {
+  id        String  @id @default(uuid(7))
+  name      String  @unique
+  subdomain String  @unique
+  isActive  Boolean @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  users User[]
+
+  @@schema("idp")
+}
+
+model Role {
+  id        String  @id @default(uuid(7))
+  name      String
+  tenantId  String?
+  productId String?
+  isActive  Boolean @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([name, tenantId, productId])
+  @@schema("idp")
+}
